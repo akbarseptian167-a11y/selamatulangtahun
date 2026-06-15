@@ -1,0 +1,234 @@
+/* Reset Dasar & Pengaturan Layar */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fce4ec; /* Tetap pink pastel lembut yang elegan */
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Pengaturan Canvas Latar Belakang */
+#particleCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Filter Overlay */
+.background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(252, 228, 236, 0.2);
+    z-index: 2;
+}
+
+/* Wadah Konten Utama */
+.container {
+    position: relative;
+    z-index: 3;
+    width: 90%;
+    max-width: 440px;
+    text-align: center;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(244, 143, 177, 0.25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.hidden {
+    display: none !important;
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+/* ===== GAYA HALAMAN KOTAK SURAT ===== */
+.envelope-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.envelope {
+    font-size: 65px;
+    margin-bottom: 15px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.3rem;
+    color: #d81b60;
+    margin-bottom: 15px;
+}
+
+.glow-text {
+    text-shadow: 0 0 10px rgba(216, 27, 96, 0.2);
+}
+
+.question {
+    font-size: 1.1rem;
+    color: #880e4f;
+    margin-bottom: 25px;
+}
+
+/* Tombol Pilihan */
+.btn-group {
+    position: relative;
+    width: 100%;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn {
+    padding: 12px 35px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: all 0.2s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-yes {
+    background-color: #ff4081;
+    color: white;
+}
+
+.btn-yes:hover {
+    background-color: #f50057;
+    transform: scale(1.05);
+}
+
+.btn-no {
+    background-color: #ffffff;
+    color: #555;
+    border: 1px solid #ddd;
+    position: relative;
+    z-index: 10;
+}
+
+/* ===== BINGKAI FOTO ANGGITA (TIDAK FULL SCREEN) ===== */
+.photo-frame {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 15px auto;
+    border-radius: 50%; /* Membuat foto menjadi bulat cantik */
+    border: 4px solid #ffffff;
+    box-shadow: 0 0 15px rgba(255, 64, 129, 0.4), 0 4px 10px rgba(0,0,0,0.15);
+    overflow: hidden;
+    animation: float 3s ease-in-out infinite;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Agar foto terpotong rapi di dalam lingkaran */
+}
+
+/* ===== GAYA HALAMAN SURAT TERBUKA ===== */
+.letter-box {
+    padding: 5px;
+}
+
+.letter-glow {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: #d81b60;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(255, 64, 129, 0.2);
+}
+
+.typing-container {
+    min-height: 140px;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px 20px;
+    border-radius: 15px;
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.03);
+    margin-bottom: 15px;
+    line-height: 1.7;
+    color: #2b2b2b;
+    font-size: 1rem;
+    white-space: pre-line;
+}
+
+.cursor {
+    font-weight: bold;
+    color: #ff4081;
+    animation: blink 0.7s infinite;
+}
+
+/* Kotak Countdown */
+.countdown-box {
+    margin-top: 5px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 8px 15px;
+    border-radius: 12px;
+    display: inline-block;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+}
+
+.countdown-title {
+    font-size: 0.75rem;
+    color: #666;
+}
+
+.timer {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #d81b60;
+}
+
+.btn-restart {
+    background-color: #7b1fa2;
+    color: white;
+    margin-top: 10px;
+}
+
+/* ===== KEYFRAMES ANIMASI ===== */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Responsif Mobile Screen */
+@media (max-width: 480px) {
+    .container {
+        width: 92%;
+        padding: 20px;
+    }
+    .title { font-size: 1.9rem; }
+    .letter-glow { font-size: 2.1rem; }
+    .typing-container { font-size: 0.92rem; min-height: 160px; }
+    .photo-frame { width: 110px; height: 110px; }
+}

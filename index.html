@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Anggita Zahra ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <audio id="romanticMusic" src="music.mp3" loop></audio>
+
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="background-overlay" id="bgOverlay"></div>
+
+    <div class="container" id="envelopePage">
+        <div class="envelope-wrapper">
+            <div class="envelope">
+                <div class="heart-seal">💌</div>
+            </div>
+            <h1 class="title glow-text">Untuk Anggita Zahra ❤️</h1>
+            <p class="question">Mau buka suratnya nggak? 💌</p>
+            
+            <div class="btn-group">
+                <button id="btnYes" class="btn btn-yes">Iya ❤️</button>
+                <button id="btnNo" class="btn btn-no">Tidak 😅</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container hidden" id="letterPage">
+        <div class="letter-box">
+            
+            <div class="photo-frame">
+                <img src="1000003950.jpg" alt="Anggita Zahra" id="letterPhoto">
+            </div>
+
+            <h2 class="letter-glow">Anggita Zahra</h2>
+            
+            <div class="typing-container">
+                <p id="typedText"></p>
+                <span class="cursor">|</span>
+            </div>
+
+            <div class="countdown-box hidden" id="countdownBox">
+                <p class="countdown-title">Waktu sejak surat dibuka:</p>
+                <div class="timer">
+                    <span id="timerSeconds">0</span> detik
+                </div>
+            </div>
+
+            <button id="btnRestart" class="btn btn-restart hidden">Baca Lagi 💌</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
